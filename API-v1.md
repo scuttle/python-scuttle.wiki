@@ -17,6 +17,22 @@ print(scuttle(None, API_KEY, 1).wikis())
 
 Find your wiki in the list.
 
+-----
+
+v1 of the API uses a tightly-scoped system and you may have to make multiple requests in order to find the information you need.
+
+For example, if you wanted to get the most recently-created top-level post on the page to which the user Croquembouche's most recent revision was applied:
+
+```python
+wiki = scuttle('en', API_KEY, 1)
+user_id = wiki.wikidotuser("Croquembouche")['wd_user_id']
+revisions = wiki.wikidotuser_revisions(user_id, limit=1, direction='desc')
+page_id = revisions[0]['page_id']
+# TODO - cannot get scuttle thread id from page
+```
+
+-----
+
 List all wikis:
 
 ```python
