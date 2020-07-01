@@ -79,152 +79,110 @@ Also note that the length of the returned 'page' will be equal to the specified 
 -----
 # List of methods
 
-List all wikis:
-
+Create a new `<Wrapper>` instance:
 ```python
-wiki.wikis()
+from scuttle import scuttle
+wiki = scuttle(domain, API_KEY, 1)
 ```
 
-Get information about a given wiki
-
-TEXT
-```python
-<Wrapper>.endpoint(endpoint_url)
-```
-
-TEXT
-```python
-<Wrapper>.wrapper(method, instance, args, kwargs)
-```
-
-TEXT
-```python
-<Wrapper>.get_default_data(**kwargs)
-```
-
-TEXT
-```python
-<Wrapper>.__init__(method: Callable, verbose_only: bool = False)
-```
-
-TEXT
-```python
-<Wrapper>.__call__(*args, **kwargs)
-```
-
-TEXT
-```python
-<Wrapper>.verbose(*args, **kwargs)
-```
-
-TEXT
-```python
-<Wrapper>.__init__(*args)
-```
-
-TEXT
+Create a generator to iterate over a paginated method:
 ```python
 <Wrapper>.verbose(method: Callable, *args, **kwargs)
 ```
 
-TEXT
+List all wikis known to SCUTTLE:
 ```python
-<Wrapper>.paginated_generator()
+<Wrapper>.wikis()
 ```
 
-TEXT
+Get information about `<Wrapper>`'s wiki:
 ```python
-<Wrapper>.wikis(self)
+<Wrapper>.wiki()
 ```
 
-TEXT
+Get a list of pages on the wiki:
 ```python
-<Wrapper>.wiki(self)
+<Wrapper>.pages()
 ```
 
-TEXT
+Get a list of pages that have been created since a UNIX timestamp (can be paginated):
 ```python
-<Wrapper>.pages(self)
+<Wrapper>.pages_since(since: int)
 ```
 
-TEXT
-```python
-<Wrapper>._pages_since(since: int, *, data=None)
-```
-
-TEXT
+Get information about a page by its SCUTTLE ID:
 ```python
 <Wrapper>.page_by_id(page_id: int)
 ```
 
-TEXT
+Get information about a page by its URL slug (a.k.a 'fullname'):
 ```python
 <Wrapper>.page_by_slug(page_slug: str)
 ```
 
-TEXT
+Get a list of revisions that have been applied to a page (can be paginated):
 ```python
-<Wrapper>._page_revisions(page_id: int, *, data=None)
+<Wrapper>.page_revisions(page_id: int)
 ```
 
-TEXT
+Get a list of votes on a page:
 ```python
 <Wrapper>.page_votes(page_id)
 ```
 
-TEXT
+Get a list of tags on a page:
 ```python
 <Wrapper>.page_tags(page_id)
 ```
 
-TEXT
+Get a list of files on a page:
 ```python
 <Wrapper>.page_files(page_id)
 ```
 
-TEXT
+Get information about a revision:
 ```python
 <Wrapper>.revision(revision_id)
 ```
 
-TEXT
+Get the content of a revision:
 ```python
 <Wrapper>.full_revision(revision_id)
 ```
 
-TEXT
+Get a list of forums:
 ```python
-<Wrapper>.forums(self)
+<Wrapper>.forums()
 ```
 
-TEXT
+Get information about a forum:
 ```python
 <Wrapper>.forum(forum_id)
 ```
 
-TEXT
+Get a list of threads in a forum:
 ```python
 <Wrapper>.forum_threads(forum_id)
 ```
 
-TEXT
+Get a list of threads that have been created since a UNIX timestamp (paginated version only):
 ```python
-<Wrapper>._forum_threads_since(forum_id, since, *, data)
+<Wrapper>.forum_threads_since(forum_id, since)
 ```
 
-TEXT
+Get information about a single thread:
 ```python
 <Wrapper>.thread(thread_id)
 ```
 
-TEXT
+Get a list of posts in a thread (can be paginated):
 ```python
-<Wrapper>._thread_posts(thread_id, *, data=None)
+<Wrapper>.thread_posts(thread_id)
 ```
 
-TEXT
+Get a list of posts in a thread that have been created since a UNIX timestamp (paginated version only):
 ```python
-<Wrapper>._thread_posts_since(thread_id, since, *, data)
+<Wrapper>.thread_posts_since(thread_id, since)
 ```
 
 TEXT
@@ -257,19 +215,19 @@ TEXT
 <Wrapper>.wikidotuser_avatar(wikidot_user_id: int)
 ```
 
-TEXT
+TEXT (can be paginated):
 ```python
-<Wrapper>._wikidotuser_pages(wikidot_user_id: int, *, data=None)
+<Wrapper>.wikidotuser_pages(wikidot_user_id: int)
 ```
 
-TEXT
+TEXT (can be paginated):
 ```python
-<Wrapper>._wikidotuser_posts(wikidot_user_id: int, *, data=None)
+<Wrapper>.wikidotuser_posts(wikidot_user_id: int)
 ```
 
-TEXT
+TEXT (can be paginated):
 ```python
-<Wrapper>._wikidotuser_revisions(wikidot_user_id: int, *, data=None)
+<Wrapper>.wikidotuser_revisions(wikidot_user_id: int)
 ```
 
 TEXT
@@ -287,7 +245,7 @@ TEXT
 <Wrapper>.tag_pages(tag: str)
 ```
 
-TEXT
+TEXT (paginated version only):
 ```python
-<Wrapper>.tags_pages(tags: Union[List[int], List[str]], operator: str = 'and', *, data)
+<Wrapper>.tags_pages(tags: Union[List[int], List[str]], operator: str = 'and')
 ```
