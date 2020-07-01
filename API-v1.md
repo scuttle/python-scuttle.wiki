@@ -86,3 +86,208 @@ wiki.wikis()
 ```
 
 Get information about a given wiki
+
+TEXT
+```python
+<Wrapper>.endpoint(endpoint_url)
+```
+
+TEXT
+```python
+<Wrapper>.wrapper(method, instance, args, kwargs)
+```
+
+TEXT
+```python
+<Wrapper>.get_default_data(**kwargs)
+```
+
+TEXT
+```python
+<Wrapper>.__init__(method: Callable, verbose_only: bool = False)
+```
+
+TEXT
+```python
+<Wrapper>.__call__(*args, **kwargs)
+```
+
+TEXT
+```python
+<Wrapper>.verbose(*args, **kwargs)
+```
+
+TEXT
+```python
+<Wrapper>.__init__(*args)
+```
+
+TEXT
+```python
+<Wrapper>.verbose(method: Callable, *args, **kwargs)
+```
+
+TEXT
+```python
+<Wrapper>.paginated_generator()
+```
+
+TEXT
+```python
+<Wrapper>.wikis(self)
+```
+
+TEXT
+```python
+<Wrapper>.wiki(self)
+```
+
+TEXT
+```python
+<Wrapper>.pages(self)
+```
+
+TEXT
+```python
+<Wrapper>._pages_since(since: int, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>.page_by_id(page_id: int)
+```
+
+TEXT
+```python
+<Wrapper>.page_by_slug(page_slug: str)
+```
+
+TEXT
+```python
+<Wrapper>._page_revisions(page_id: int, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>.page_votes(page_id)
+```
+
+TEXT
+```python
+<Wrapper>.page_tags(page_id)
+```
+
+TEXT
+```python
+<Wrapper>.page_files(page_id)
+```
+
+TEXT
+```python
+<Wrapper>.revision(revision_id)
+```
+
+TEXT
+```python
+<Wrapper>.full_revision(revision_id)
+```
+
+TEXT
+```python
+<Wrapper>.forums(self)
+```
+
+TEXT
+```python
+<Wrapper>.forum(forum_id)
+```
+
+TEXT
+```python
+<Wrapper>.forum_threads(forum_id)
+```
+
+TEXT
+```python
+<Wrapper>._forum_threads_since(forum_id, since, *, data)
+```
+
+TEXT
+```python
+<Wrapper>.thread(thread_id)
+```
+
+TEXT
+```python
+<Wrapper>._thread_posts(thread_id, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>._thread_posts_since(thread_id, since, *, data)
+```
+
+TEXT
+```python
+<Wrapper>.post(post_id)
+```
+
+TEXT
+```python
+<Wrapper>.post_children(post_id)
+```
+
+TEXT
+```python
+<Wrapper>.post_parent(post_id)
+```
+
+TEXT
+```python
+<Wrapper>.wikidotuser(user_id: int)
+```
+
+TEXT
+```python
+<Wrapper>.wikidotuser_name(wikidot_username: str)
+```
+
+TEXT
+```python
+<Wrapper>.wikidotuser_avatar(wikidot_user_id: int)
+```
+
+TEXT
+```python
+<Wrapper>._wikidotuser_pages(wikidot_user_id: int, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>._wikidotuser_posts(wikidot_user_id: int, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>._wikidotuser_revisions(wikidot_user_id: int, *, data=None)
+```
+
+TEXT
+```python
+<Wrapper>.wikidotuser_votes(wikidot_user_id: int)
+```
+
+TEXT
+```python
+<Wrapper>.tags(self)
+```
+
+TEXT
+```python
+<Wrapper>.tag_pages(tag: str)
+```
+
+TEXT
+```python
+<Wrapper>.tags_pages(tags: Union[List[int], List[str]], operator: str = 'and', *, data)
+```
