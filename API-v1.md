@@ -46,14 +46,35 @@ Paginated methods offer the following keyword arguments:
 * `offset`: the number of items to skip. Int, default 0
 * `direction`: the direction that results should be ordered in, typically chronologically. Str of either `"asc"` or `"desc"`, default `"asc"`
 
-Paginated methods return more information than their non-paginated counterparts. For example, the non-paginated thread posts endpoint (`wiki.thread_posts()`) returns an unsorted list of posts in a thread with only their IDs and the ID of their parent posts. However, the paginated method returns an ordered list containing much more information, including the content of the posts. Imagine it like a book - the non-paginated method is the index of the book, telling you where to look to find information; whereas the paginated method is the rest of the book, with page after page of detailed information.
+Paginated methods return more information than their non-paginated counterparts. For example, the non-paginated thread posts endpoint (`<Wrapper>.thread_posts(thread_id)`) returns an unsorted list of posts in a thread with only their IDs and the ID of their parent posts. However, the paginated method returns an ordered list containing much more information, including the content of the posts. Imagine it like a book - the non-paginated method is the index of the book, telling you where to look to find information; the paginated method is the rest of the book, with page after page of detailed information.
 
-Paginated methods in this wrapper are denoted by the `verbose` attribute. Paginated versions of methods can be accessed by calling `verbose` (e.g. `wiki.thread_posts.verbose()`). For example:
+## Accessing paginated methods
+
+Paginated methods in this wrapper are denoted by the `verbose` attribute. Paginated versions of methods can be accessed by calling `verbose` (e.g. `<Wrapper>.thread_posts.verbose(thread_id)`). For example:
 
 ```python
 page_id = wiki.page_by_slug("main")['id']
-first_20_revisions = wiki.page_revisions.verbose(page_id)
+first_20_revisions = wiki.page_revisions.verbose(page_id, limit=20)
+first_revision = first_20_revisions[0]
 ```
+
+Note that some paginated methods do not have a non-paginated counterpart (e.g. POST `/forum/{id}/since/{timestamp}`). These methods will raise an error if you try to use their non-paginated method - always use the paginated method instead (`<Wrapper>.forum_threads_since.verbose(forum_id, timestamp)`).
+
+## Iterating through a paginated method
+
+To iterate through all pages of a paginated method, you could write a loop that increments the `offset` parameter by the `limit` and then makes the new request. Or, you could let the wrapper do that work for you.
+
+A call to `<Wrapper>.verbose` with the method you'd like to iterate and any arguments will return a [generator](https://docs.python.org/3/glossary.html#term-generator) that iterates over all pages of the paginated method. For example:
+
+```python
+thread_posts_generator = wiki.verbose(wiki.thread_posts, thread_id, limit=20)
+for posts in generator:
+    print(len(posts))  # 20
+```
+
+Note that even though we're going to be iterating over the paginated version of the method, `<Wrapper>.verbose` has been called with the non-paginated version (`<Wrapper>.thread_posts`). This is to save space and avoid having to write "verbose" twice.
+
+Also note that the length of the returned 'page' will be equal to the specified limit, until you reach the end of the data. The final 'page' will likely contain fewer elements than the limit.
 
 -----
 # List of methods
